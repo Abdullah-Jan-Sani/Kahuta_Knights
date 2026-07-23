@@ -82,7 +82,19 @@ def submit():
 
     flash("Registration submitted successfully!", "success")
     return redirect(url_for("index"))
+import pandas as pd # PythonAnywhere has pandas pre-installed, or you can use the built-in csv module
 
+@app.route("/admin/registrations")
+def admin_view():
+    data = []
+    if os.path.isfile(DATA_FILE):
+        with open(DATA_FILE, "r", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                data.append(row)
+    
+    # Render a simple HTML page passing the rows
+    return render_template("admin.html", registrations=data)
 
 if __name__ == "__main__":
     app.run(debug=True)

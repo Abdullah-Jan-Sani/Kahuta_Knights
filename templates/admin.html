@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kahuta Knights - Admin Verification</title>
+    <style>
+        body { background: #121212; color: #fff; font-family: Arial, sans-serif; padding: 20px; }
+        h1 { color: #f39c12; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #1e1e1e; }
+        th, td { border: 1px solid #333; padding: 12px; text-align: left; }
+        th { background: #252525; color: #f39c12; }
+        tr:hover { background: #2a2a2a; }
+        img { width: 80px; height: auto; border-radius: 4px; cursor: pointer; transition: transform 0.2s; }
+        img:hover { transform: scale(3); }
+        .no-data { text-align: center; padding: 40px; color: #888; }
+    </style>
+</head>
+<body>
+    <h1>Tournament Registrations & Payment Verification</h1>
+    <p>Review participant details and hover over the screenshots to verify payment receipts.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Timestamp</th>
+                <th>Full Name</th>
+                <th>Phone</th>
+                <th>Team</th>
+                <th>Email</th>
+                <th>Age</th>
+                <th>Weight (kg)</th>
+                <th>Payment Receipt</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if registrations %}
+                {% for reg in registrations %}
+                <tr>
+                    <td>{{ reg['Timestamp'] }}</td>
+                    <td><strong>{{ reg['Full Name'] }}</strong></td>
+                    <td>{{ reg['Phone'] }}</td>
+                    <td>{{ reg['Team Name'] }}</td>
+                    <td>{{ reg['Email'] }}</td>
+                    <td>{{ reg['Age'] }}</td>
+                    <td>{{ reg['Weight'] }}</td>
+                    <td>
+                        <a href="{{ url_for('static', filename='uploads/' + reg['Screenshot File']) }}" target="_blank">
+                            <img src="{{ url_for('static', filename='uploads/' + reg['Screenshot File']) }}" alt="Receipt">
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="8" class="no-data">No registrations found yet.</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</body>
+</html>
