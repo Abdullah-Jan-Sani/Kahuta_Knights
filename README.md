@@ -29,7 +29,6 @@ zarrar_armwrestling/
 
 ## Run it locally
 ```bash
-cd zarrar_armwrestling
 python3 -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
