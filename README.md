@@ -5,7 +5,7 @@ with the Kahuta Knights logo and background.
 
 ## File structure
 ```
-zarrar_armwrestling/
+Kahuta_Knights/
 ├── app.py                  # Flask application (routes, form handling, CSV storage)
 ├── requirements.txt        # Python dependencies
 ├── registrations.csv       # Created automatically on first submission
@@ -29,7 +29,7 @@ zarrar_armwrestling/
 
 ## Run it locally
 ```bash
-cd zarrar_armwrestling
+cd Kahuta_Knights
 python3 -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
