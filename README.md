@@ -1,4 +1,4 @@
-# Kahuta Knights Armwrestling Championship - Registration Site
+# Kahuta Knights Armwrestling Tournment Registration Site
 
 A Flask web app recreating the Zarrar Armwrestling registration form, re-themed
 with the Kahuta Knights logo and background.
